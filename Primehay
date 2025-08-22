@@ -1,0 +1,204 @@
+--[[
+ .____                  ________ ___.    _____                           __                
+ |    |    __ _______   \_____  \\_ |___/ ____\_ __  ______ ____ _____ _/  |_  ___________ 
+ |    |   |  |  \__  \   /   |   \| __ \   __\  |  \/  ___// ___\\__  \\   __\/  _ \_  __ \
+ |    |___|  |  // __ \_/    |    \ \_\ \  | |  |  /\___ \\  \___ / __ \|  | (  <_> )  | \/
+ |_______ \____/(____  /\_______  /___  /__| |____//____  >\___  >____  /__|  \____/|__|   
+         \/          \/         \/    \/                \/     \/     \/                   
+          \_Welcome to LuaObfuscator.com   (Alpha 0.10.9) ~  Much Love, Ferib 
+
+]]--
+
+local Players = game:GetService("Players");
+local LocalPlayer = Players.LocalPlayer;
+local RunService = game:GetService("RunService");
+local VirtualUser = game:GetService("VirtualUser");
+local TweenService = game:GetService("TweenService");
+local ScreenGui = Instance.new("ScreenGui");
+ScreenGui.Parent = game.CoreGui;
+ScreenGui.ResetOnSpawn = false;
+local ToggleButton = Instance.new("TextButton");
+ToggleButton.Size = UDim2.new(0, 40, 0, 40);
+ToggleButton.Position = UDim2.new(1, -50, 0, 10);
+ToggleButton.BackgroundColor3 = Color3.fromRGB(25, 25, 25);
+ToggleButton.Text = "👑";
+ToggleButton.TextSize = 22;
+ToggleButton.Font = Enum.Font.GothamBold;
+ToggleButton.TextColor3 = Color3.fromRGB(0, 255, 127);
+ToggleButton.Parent = ScreenGui;
+ToggleButton.BorderSizePixel = 0;
+Instance.new("UICorner", ToggleButton).CornerRadius = UDim.new(1, 0);
+local MainFrame = Instance.new("Frame");
+MainFrame.Size = UDim2.new(0, 130, 0, 170);
+MainFrame.Position = UDim2.new(1, 150, 0.3, 0);
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20);
+MainFrame.Visible = false;
+MainFrame.Active = true;
+MainFrame.Draggable = true;
+MainFrame.Parent = ScreenGui;
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 8);
+local Title = Instance.new("TextLabel");
+Title.Parent = MainFrame;
+Title.Size = UDim2.new(1, 0, 0, 20);
+Title.BackgroundTransparency = 1;
+Title.Text = "Prime Vip";
+Title.Font = Enum.Font.GothamBold;
+Title.TextSize = 16;
+Title.TextColor3 = Color3.fromRGB(0, 255, 127);
+local AutoClick = Instance.new("TextButton");
+AutoClick.Size = UDim2.new(0, 110, 0, 30);
+AutoClick.Position = UDim2.new(0, 10, 0, 25);
+AutoClick.BackgroundColor3 = Color3.fromRGB(40, 40, 40);
+AutoClick.Text = "⚔️ Click: OFF";
+AutoClick.TextSize = 12;
+AutoClick.Font = Enum.Font.Gotham;
+AutoClick.TextColor3 = Color3.fromRGB(255, 255, 255);
+AutoClick.Parent = MainFrame;
+Instance.new("UICorner", AutoClick).CornerRadius = UDim.new(0, 5);
+local SpinButton = Instance.new("TextButton");
+SpinButton.Size = UDim2.new(0, 110, 0, 30);
+SpinButton.Position = UDim2.new(0, 10, 0, 60);
+SpinButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40);
+SpinButton.Text = "🔄Xoay: OFF";
+SpinButton.TextSize = 12;
+SpinButton.Font = Enum.Font.Gotham;
+SpinButton.TextColor3 = Color3.fromRGB(255, 255, 255);
+SpinButton.Parent = MainFrame;
+Instance.new("UICorner", SpinButton).CornerRadius = UDim.new(0, 5);
+local SpeedButton = Instance.new("TextButton");
+SpeedButton.Size = UDim2.new(0, 110, 0, 30);
+SpeedButton.Position = UDim2.new(0, 10, 0, 95);
+SpeedButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40);
+SpeedButton.Text = "👟Tăng tốc: OFF";
+SpeedButton.TextSize = 12;
+SpeedButton.Font = Enum.Font.Gotham;
+SpeedButton.TextColor3 = Color3.fromRGB(255, 255, 255);
+SpeedButton.Parent = MainFrame;
+Instance.new("UICorner", SpeedButton).CornerRadius = UDim.new(0, 5);
+local HealthButton = Instance.new("TextButton");
+HealthButton.Size = UDim2.new(0, 110, 0, 30);
+HealthButton.Position = UDim2.new(0, 10, 0, 130);
+HealthButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40);
+HealthButton.Text = "❤️ Thanh máu: OFF";
+HealthButton.TextSize = 12;
+HealthButton.Font = Enum.Font.Gotham;
+HealthButton.TextColor3 = Color3.fromRGB(255, 255, 255);
+HealthButton.Parent = MainFrame;
+Instance.new("UICorner", HealthButton).CornerRadius = UDim.new(0, 5);
+local autoClick = false;
+local spinActive = false;
+local speedBoost = false;
+local healthVisible = false;
+local spinSpeed = 2500;
+local attackDelay = 0.08;
+local normalSpeed = 16;
+local boostedSpeed = 32;
+AutoClick.MouseButton1Click:Connect(function()
+	autoClick = not autoClick;
+	AutoClick.Text = "⚔️ Click: " .. ((autoClick and "ON") or "OFF");
+end);
+task.spawn(function()
+	while true do
+		if autoClick then
+			VirtualUser:ClickButton1(Vector2.new());
+		end
+		task.wait(attackDelay);
+	end
+end);
+SpinButton.MouseButton1Click:Connect(function()
+	spinActive = not spinActive;
+	SpinButton.Text = "🔄Xoay: " .. ((spinActive and "ON") or "OFF");
+end);
+RunService.RenderStepped:Connect(function(dt)
+	if (spinActive and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")) then
+		LocalPlayer.Character.HumanoidRootPart.CFrame *= CFrame.Angles(0, math.rad(spinSpeed * dt), 0)
+	end
+end);
+SpeedButton.MouseButton1Click:Connect(function()
+	speedBoost = not speedBoost;
+	SpeedButton.Text = "👟 tăng tốc:" .. ((speedBoost and "ON") or "OFF");
+	local humanoid = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid");
+	if humanoid then
+		humanoid.WalkSpeed = (speedBoost and boostedSpeed) or normalSpeed;
+	end
+end);
+LocalPlayer.CharacterAdded:Connect(function(char)
+	char:WaitForChild("Humanoid").WalkSpeed = (speedBoost and boostedSpeed) or normalSpeed;
+end);
+local function addHealthBar(char)
+	if not healthVisible then
+		return;
+	end
+	local head = char:FindFirstChild("Head");
+	local hum = char:FindFirstChild("Humanoid");
+	if (not head or not hum) then
+		return;
+	end
+	if head:FindFirstChild("HealthDisplay") then
+		return;
+	end
+	local Billboard = Instance.new("BillboardGui");
+	Billboard.Name = "HealthDisplay";
+	Billboard.Size = UDim2.new(4, 0, 1, 0);
+	Billboard.StudsOffset = Vector3.new(0, 3, 0);
+	Billboard.AlwaysOnTop = true;
+	Billboard.Adornee = head;
+	Billboard.Parent = head;
+	local barBack = Instance.new("Frame");
+	barBack.Size = UDim2.new(1, 0, 0.4, 0);
+	barBack.Position = UDim2.new(0, 0, 0.3, 0);
+	barBack.BackgroundColor3 = Color3.fromRGB(50, 50, 50);
+	barBack.BorderSizePixel = 0;
+	barBack.Parent = Billboard;
+	local bar = Instance.new("Frame");
+	bar.Name = "Bar";
+	bar.Size = UDim2.new(1, 0, 1, 0);
+	bar.BackgroundColor3 = Color3.fromRGB(0, 255, 0);
+	bar.BorderSizePixel = 0;
+	bar.Parent = barBack;
+	local hpText = Instance.new("TextLabel");
+	hpText.Size = UDim2.new(1, 0, 1, 0);
+	hpText.BackgroundTransparency = 1;
+	hpText.Text = math.floor(hum.Health) .. " / " .. math.floor(hum.MaxHealth);
+	hpText.Font = Enum.Font.GothamBold;
+	hpText.TextScaled = true;
+	hpText.TextColor3 = Color3.fromRGB(255, 255, 255);
+	hpText.Parent = barBack;
+	hum.HealthChanged:Connect(function(h)
+		local ratio = math.max(h / hum.MaxHealth, 0);
+		bar.Size = UDim2.new(ratio, 0, 1, 0);
+		bar.BackgroundColor3 = Color3.fromRGB(255 * (1 - ratio), 255 * ratio, 0);
+		hpText.Text = math.floor(h) .. " / " .. math.floor(hum.MaxHealth);
+	end);
+end
+HealthButton.MouseButton1Click:Connect(function()
+	healthVisible = not healthVisible;
+	HealthButton.Text = "❤️ Thanh máu:" .. ((healthVisible and "ON") or "OFF");
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if ((plr ~= LocalPlayer) and plr.Character) then
+			addHealthBar(plr.Character);
+		end
+	end
+end);
+Players.PlayerAdded:Connect(function(plr)
+	plr.CharacterAdded:Connect(function(char)
+		if healthVisible then
+			task.wait(1);
+			addHealthBar(char);
+		end
+	end);
+end);
+local menuVisible = false;
+ToggleButton.MouseButton1Click:Connect(function()
+	menuVisible = not menuVisible;
+	if menuVisible then
+		MainFrame.Visible = true;
+		TweenService:Create(MainFrame, TweenInfo.new(0.3), {Position=UDim2.new(1, -150, 0.3, 0)}):Play();
+	else
+		local tween = TweenService:Create(MainFrame, TweenInfo.new(0.3), {Position=UDim2.new(1, 150, 0.3, 0)});
+		tween:Play();
+		tween.Completed:Connect(function()
+			MainFrame.Visible = false;
+		end);
+	end
+end);
